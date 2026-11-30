@@ -575,7 +575,7 @@ An `audio_description` video is voiced by a single narrator. The narrator voice 
 
 | Field | Audio description |
 |---|---|
-| `pipelineOptions.voiceSelectionMode` | `default` (a library voice) or `label`. `cloning`, `emotion_transfer`, `ai_selection` and `ai_design` are rejected with `400`: the narrator has no recording in the source video to take a voice from |
+| `pipelineOptions.voiceSelectionMode` | `default` (a library voice) or `label`. `cloning` and `emotion_transfer` are rejected with `400`: the narrator has no recording in the source video to take a voice from |
 | `pipelineOptions.voiceSelectionVoicesLabel` | With `label`, the narrator gets a voice of the label for the target language, whatever its gender. To get one exact voice, use a label that holds only that voice. If the label has no voice for a language, the narrator of that language gets a library voice |
 | `pipelineOptions.shouldAutomateVoiceSelection` | Not required for `label` |
 | `shouldAutomateTranscription`, `shouldAutomateTranslation`, `shouldAutomateVoiceSelection` | Have no effect |
