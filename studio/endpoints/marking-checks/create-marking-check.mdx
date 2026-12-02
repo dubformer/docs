@@ -1,0 +1,51 @@
+---
+title: 'Create Watermark Check'
+api: 'POST https://studio.dubformer.ai/api/v1/marking-checks/create'
+description: 'Check whether an audio or video file carries the Dubformer AI watermark'
+---
+
+Audio produced by Dubformer carries an inaudible watermark that marks it as AI-generated. This endpoint starts a
+check of a file you uploaded as an [artifact](/studio/endpoints/artifacts/overview): whether it carries the
+watermark, and whether its audio matches a file Dubformer issued with that watermark.
+
+The check runs in the background. Poll [Get Watermark Check](/studio/endpoints/marking-checks/get-marking-check)
+until `status` is `completed` or `failed`.
+
+Limits:
+- the artifact must be a `video` or `audio` artifact of your company, uploaded completely, at most 100 MB;
+- the first 10 minutes of the file are checked;
+- at most 20 checks per user in 24 hours; over the limit the endpoint answers `429`.
+
+## Body
+
+<ParamField body="artifactId" type="string" required>
+  The id of an uploaded `video` or `audio` artifact.
+</ParamField>
+
+## Response
+
+The created check, in the format of [Get Watermark Check](/studio/endpoints/marking-checks/get-marking-check), with
+`status` `pending` and `result` `null`.
+
+<RequestExample>
+```bash cURL
+curl -X POST \
+  https://studio.dubformer.ai/api/v1/marking-checks/create \
+  -H 'Authorization: Bearer YOUR_API_KEY' \
+  -H 'Content-Type: application/json' \
+  -d '{"artifactId": "694eb201f9fc340f3ae47280"}'
+```
+</RequestExample>
+
+<ResponseExample>
+```json Response
+{
+  "id": "6951a2c4e1f0b8a9d2c3e4f5",
+  "artifactId": "694eb201f9fc340f3ae47280",
+  "status": "pending",
+  "createdAt": "2026-12-03T10:00:00.000Z",
+  "error": null,
+  "result": null
+}
+```
+</ResponseExample>

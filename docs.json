@@ -105,6 +105,13 @@
               "studio/endpoints/videos/list-translation-export-files",
               "studio/endpoints/videos/attaching-scripts"
             ]
+          },
+          {
+            "group": "Watermark Checks",
+            "pages": [
+              "studio/endpoints/marking-checks/create-marking-check",
+              "studio/endpoints/marking-checks/get-marking-check"
+            ]
           }
         ]
       },
