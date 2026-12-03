@@ -74,6 +74,13 @@ The response format varies depending on the project status.
   ISO timestamp when the project was created.
 </ResponseField>
 
+<ResponseField name="scheduled_deletion_date" type="string | null">
+  ISO timestamp when the project and its files will be deleted, or `null` if no deletion is scheduled. Projects are
+  kept for 12 months after the last activity: opening, downloading, translating or requesting the project through the
+  API counts as activity and cancels the scheduled deletion. A project deleted this way returns an error saying it was
+  deleted after 12 months without activity.
+</ResponseField>
+
 <ResponseField name="status" type="string">
   Current status: `in_progress`, `ready`, or `error`.
 </ResponseField>
@@ -151,6 +158,7 @@ The response format varies depending on the project status.
   "mixing_mode": "voiceover_with_original_track",
   "cost_minutes": 10,
   "created_date": "2024-06-01T12:00:00Z",
+  "scheduled_deletion_date": null,
   "status": "ready",
   "completion_date": "2024-06-02T12:00:00Z",
   "output_video_url": "https://example.com/output_video.mp4",
@@ -191,6 +199,7 @@ The response format varies depending on the project status.
   "mixing_mode": "voiceover_with_original_track",
   "cost_minutes": 10,
   "created_date": "2024-06-01T12:00:00Z",
+  "scheduled_deletion_date": null,
   "status": "in_progress",
   "estimated_completion_date": "2024-06-05T12:00:00Z"
 }
@@ -206,6 +215,7 @@ The response format varies depending on the project status.
   "mixing_mode": "voiceover_with_original_track",
   "cost_minutes": 10,
   "created_date": "2024-06-01T12:00:00Z",
+  "scheduled_deletion_date": null,
   "status": "error",
   "error_message": "An error occurred during processing."
 }

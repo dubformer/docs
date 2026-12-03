@@ -65,6 +65,10 @@ fetch(url, {
     <ResponseField name="created_date" type="string">
       ISO timestamp when the project was created.
     </ResponseField>
+    <ResponseField name="scheduled_deletion_date" type="string | null">
+      ISO timestamp when the project will be deleted after 12 months without activity, or `null`. Projects scheduled
+      for deletion stay in this list until then.
+    </ResponseField>
   </Expandable>
 </ResponseField>
 
@@ -79,7 +83,8 @@ fetch(url, {
       "source_lang": "en",
       "target_lang": "fr-FR",
       "cost_minutes": 10,
-      "created_date": "2024-06-01T12:00:00Z"
+      "created_date": "2024-06-01T12:00:00Z",
+      "scheduled_deletion_date": null
     },
     {
       "project_id": "67890", 
@@ -88,7 +93,8 @@ fetch(url, {
       "source_lang": "fr",
       "target_lang": "de-DE",
       "cost_minutes": 15,
-      "created_date": "2024-06-02T12:00:00Z"
+      "created_date": "2024-06-02T12:00:00Z",
+      "scheduled_deletion_date": null
     }
   ]
 }
