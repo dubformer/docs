@@ -146,8 +146,8 @@
     }
   },
   "logo": {
-    "light": "/favicon.png",
-    "dark": "/favicon.png"
+    "light": "/logo.svg",
+    "dark": "/logo.svg"
   },
   "navbar": {
     "links": [
