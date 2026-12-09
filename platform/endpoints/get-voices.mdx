@@ -118,10 +118,13 @@ In addition to the specific voices listed, you can use these special voice keys:
 - `soundalike` - Uses AI-generated voices that match the original speaker characteristics
 - `emotional_transfer` - Uses emotional soundalike voices (less stable but more expressive)
 
+### Single Narrator (Lektoring)
+
+One voice reading the whole video — the Polish lektoring format — is not a voice key. It is the `voice_casting_mode: "single_narrator"` field when [creating a project](/platform/endpoints/projects/create-project#polish-lektoring-single-narrator): the service picks the narrator voice for the target locale, and the finished project reports the voice actually used in `output_target_speakers`. To read a re-translation with a different single voice, assign that voice's key to every speaker.
+
 ## Voice Availability
 
 - Not all languages have the same number of available voices
-- Voice availability may vary based on your [subscription level](https://app.dubformer.ai/subscriptions)
 - New voices are added regularly as our TTS providers expand their offerings
 
 <Note>

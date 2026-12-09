@@ -92,14 +92,22 @@ fetch(url, {
   - `voiceover_without_original_voice` - Smart vocal removal dubbing
 </ParamField>
 
+<ParamField body="voice_casting_mode" type="string" optional default="default">
+  How library voices are cast to the speakers detected in the video:
+  - `default` - Voices are assigned to speakers in rotation
+  - `smart` - Each speaker is matched to a library voice by how they sound
+  - `single_narrator` - One narrator voice reads the whole video, whatever the speakers (also known as lektoring, see the [Polish lektoring example](#polish-lektoring-single-narrator) below)
+
+  Casting applies to library voices only and has no effect together with `use_soundalike_voices` or `use_emotional_transfer`, where every speaker is cloned instead. The full list of modes is also returned by [Get Options](/platform/endpoints/get-options).
+</ParamField>
+
 <ParamField body="use_emotional_transfer" type="boolean" optional default="false">
   Enable emotional but less stable soundalike voices.
-  <Note>Supports only English, Spanish, French, German, Italian, and Portuguese target languages.</Note>
+  <Note>Supports only English, German, French, Spanish, Russian, Italian, and Portuguese target languages.</Note>
 </ParamField>
 
 <ParamField body="use_soundalike_voices" type="boolean" optional default="false">
   Enable soundalike voices that match original speaker characteristics.
-  <Note>Requires an [active subscription](https://app.dubformer.ai/subscriptions).</Note>
 </ParamField>
 
 <ParamField body="source_script_content" type="string" optional>
@@ -140,6 +148,30 @@ fetch(url, {
 <ParamField body="tts_volume" type="string" optional default="normal">
   TTS volume level. Options: `very_quiet`, `quieter`, `normal`, `louder`, `very_loud`.
 </ParamField>
+
+## Polish lektoring (single narrator)
+
+Polish lektoring is the traditional Polish read-over: a single male narrator reads the entire translation over the muffled original audio. It is not a separate endpoint or mode — it is `voice_casting_mode: "single_narrator"` with the default mixing, here for a `pl-PL` target:
+
+```bash cURL
+curl -X POST https://app.dubformer.ai/api/v1/projects \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Polish lektor",
+    "source_lang": "en",
+    "target_lang": "pl-PL",
+    "source_video_url": "https://example.com/video.mp4",
+    "voice_casting_mode": "single_narrator",
+    "mixing_mode": "voiceover_with_original_track"
+  }'
+```
+
+Notes:
+
+- Do not set `use_soundalike_voices` or `use_emotional_transfer`: with cloning voices there is nobody to cast, and the narrator mode is ignored.
+- The narrator voice is picked by the service per target locale; for Polish it is a preselected male library voice. The voice actually used is reported back in `output_target_speakers` of the finished project, and you can replace it in a [re-translation](/platform/endpoints/projects/create-retranslation) by assigning another specific voice to every speaker.
+- `single_narrator` works for any target language, not only Polish; Polish is where the read-over format is traditional.
 
 ## Response
 

@@ -49,9 +49,19 @@ fetch(url, {
   These are used for translation and text-to-speech synthesis.
 </ResponseField>
 
+<ResponseField name="emotional_transfer_langs" type="array">
+  Target languages (without locale) that support `use_emotional_transfer` when creating a project.
+</ResponseField>
+
+<ResponseField name="voice_casting_modes" type="array">
+  Voice casting modes accepted in the `voice_casting_mode` field when creating a project: `default`, `smart`, and `single_narrator` (one narrator voice reads the whole video, e.g. Polish lektoring).
+</ResponseField>
+
 <ResponseExample>
 ```json Success Response
 {
+  "emotional_transfer_langs": ["en", "de", "fr", "es", "ru", "it", "pt"],
+  "voice_casting_modes": ["default", "smart", "single_narrator"],
   "source_langs": [
     "ar", "de", "en", "es", "fr", "hi", "it", "ja", "ko", 
     "nl", "pl", "pt", "ru", "tr", "uk", "zh"

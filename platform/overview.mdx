@@ -54,9 +54,17 @@ Control how the dubbed audio is mixed with the original video:
 - `voiceover_without_original_voice` - Dubbed voice + background audio only
 
 ### Voice Types
-- **Standard voices** - High-quality TTS voices
-- **Soundalike voices** - AI-generated voices that match original speaker characteristics  
+- **Library voices** - High-quality TTS voices from the voice catalogue, cast to speakers (see Voice Casting below)
+- **Soundalike voices** - AI-generated voices that match original speaker characteristics
 - **Emotional transfer** - Advanced soundalike with emotional expression
+
+### Voice Casting
+For library voices, `voice_casting_mode` on project creation controls how voices are cast to the speakers detected in the video:
+- `default` - Voices are assigned to speakers in rotation
+- `smart` - Each speaker is matched to a voice by how they sound
+- `single_narrator` - One narrator voice reads the whole video; with the original track kept underneath, this is the traditional Polish lektoring (see the [example](/platform/endpoints/projects/create-project#polish-lektoring-single-narrator))
+
+Casting has no effect for soundalike or emotional transfer projects, where every speaker is cloned instead.
 
 ## Supported Languages
 
