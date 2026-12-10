@@ -11,11 +11,13 @@ download link.
 Only files that are currently available are returned. Files that are still being produced are
 omitted, so you can poll this endpoint until the file you need appears in the response.
 
-AI-generated audio carries an inaudible watermark. The mixed audio comes as `mixed_hitl_marked.wav`
-(your manual mix) or `mixed_marked.wav`, and the synthesis-only audio as `tts_marked.wav`. Audio
-produced before watermarking was introduced has no marked version and is returned under its
-original name (`mixed_hitl.wav`, `mixed.wav`, `tts.wav`). Always pick a file by its kind, not by
-a fixed file name.
+AI-generated audio and video carry an inaudible watermark. The mixed audio comes as
+`mixed_hitl_marked.wav` (your manual mix) or `mixed_marked.wav`, the synthesis-only audio as
+`tts_marked.wav`, the final video as `tts_final_marked.mp4` and the downsampled video as
+`tts_hitl_marked.mp4` or `tts_auto_marked.mp4`. Files produced before the watermark is reflected in
+the name are returned under their original name (`mixed_hitl.wav`, `mixed.wav`, `tts.wav`,
+`tts_final.mp4`, `tts_hitl.mp4`, `tts_auto.mp4`). Always pick a file by its kind, not by a fixed
+file name.
 
 ## Path Parameters
 
@@ -39,7 +41,7 @@ The response is a JSON array of file objects. Each object has the following fiel
   Temporary presigned URL to download the file directly from storage. Valid for 24 hours (see `expiresAt`).
 </ResponseField>
 <ResponseField name="filename" type="string">
-  Name of the file, including its extension (e.g. `tts_final.mp4`, `subs_hitl.vtt`).
+  Name of the file, including its extension (e.g. `tts_final_marked.mp4`, `subs_hitl.vtt`).
 </ResponseField>
 <ResponseField name="modifiedAt" type="string">
   ISO timestamp of when the file was last modified.
@@ -83,8 +85,8 @@ console.log(response.data);
 ```json Response
 [
   {
-    "presignedUrl": "https://df-studio-storage.s3.eu-west-1.amazonaws.com/.../en-GB/tts_final.mp4?X-Amz-Signature=...",
-    "filename": "tts_final.mp4",
+    "presignedUrl": "https://df-studio-storage.s3.eu-west-1.amazonaws.com/.../en-GB/tts_final_marked.mp4?X-Amz-Signature=...",
+    "filename": "tts_final_marked.mp4",
     "modifiedAt": "2026-07-14T09:12:03.000Z",
     "expiresAt": "2026-07-15T09:12:03.000Z"
   },
