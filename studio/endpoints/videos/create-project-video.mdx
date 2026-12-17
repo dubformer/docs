@@ -117,6 +117,7 @@ This endpoint allows you to add a new video to an existing project. The video wi
   - `shouldAutomateTranscription` (boolean): Automatically transcribe the source video; not available with `pivotLanguage`
   - `shouldAutomateTranslation` (boolean): Automatically translate the transcription
   - `shouldAutomateVoiceSelection` (boolean): Automatically select voices for speakers
+  - `shouldAutomateAdDescription` (boolean): Generate the audio description automatically; without it an editor writes it. Only for `audio_description` (`true` with another `workflowType` is rejected). Turns on `shouldAutomateTranscription`, `shouldAutomateTranslation` and `shouldAutomateVoiceSelection` too, so the video goes to the voice-over without an editor. Can't be combined with `targetScripts`. Available once automatic audio description is enabled for your organization (contact support); otherwise the request fails with 403
   - `voiceSelectionMode` (string): How voices are selected during automation. Requires `shouldAutomateVoiceSelection: true`. One of:
     - `default` — use library voices (default)
     - `cloning` — use voice cloning (ElevenLabs). All target languages must support cloning
@@ -274,6 +275,7 @@ curl -X POST \
     "sourceLanguage": "en",
     "targetLanguages": ["es-ES", "fr-FR"],
     "pipelineOptions": {
+      "shouldAutomateAdDescription": true,
       "voiceSelectionMode": "label",
       "voiceSelectionVoicesLabel": "Narrators"
     }
