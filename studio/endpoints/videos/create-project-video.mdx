@@ -118,6 +118,7 @@ This endpoint allows you to add a new video to an existing project. The video wi
   - `shouldAutomateTranslation` (boolean): Automatically translate the transcription
   - `shouldAutomateVoiceSelection` (boolean): Automatically select voices for speakers
   - `shouldGenerateAudioDescriptionScript` (boolean): Generate the audio description script automatically; without it an editor writes the script. Only for `audio_description` (`true` with another `workflowType` is rejected). Turns on `shouldAutomateTranscription`, `shouldAutomateTranslation` and `shouldAutomateVoiceSelection` too, so the video goes to the voice-over without an editor. Can't be combined with `targetScripts`
+  - `shouldAllowAudioDescriptionOverlap` (boolean): Let the generated narration be said over the dialogue. More of the picture is described, but some lines cover speech. Off (default), narration is said only in the pauses between lines and what doesn't fit is left out. Only with `shouldGenerateAudioDescriptionScript: true`; otherwise the request is rejected
   - `voiceSelectionMode` (string): How voices are selected during automation. Requires `shouldAutomateVoiceSelection: true`. One of:
     - `default` — use library voices (default)
     - `cloning` — use voice cloning (ElevenLabs). All target languages must support cloning
