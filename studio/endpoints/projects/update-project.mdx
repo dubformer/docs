@@ -17,7 +17,7 @@ description: 'Update basic information of an existing project'
 </ParamField>
 
 <ParamField body="managerEmail" type="string">
-  Email of the new project manager. The manager must belong to the same company as the API key user.
+  Email of the new project manager. The manager must be a manager or admin of the same company as the API key user.
 </ParamField>
 
 <ParamField body="translationsGlossaryId" type="string">
@@ -147,7 +147,7 @@ console.log(response.data);
 </Note>
 
 <Note>
-  The `managerEmail` must be a user from the same company as the API key owner. If not provided, the API key owner becomes the project manager.
+  The `managerEmail` must be a manager or admin of the same company as the API key owner. If not provided, the API key owner becomes the project manager.
 </Note>
 
 <Note>
