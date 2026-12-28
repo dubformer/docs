@@ -118,10 +118,10 @@ If the project is linked to a preset, the preset applies as it does in Studio: o
 
   - `shouldAutomateTranscription` (boolean): Automatically transcribe the source video; not available with `pivotLanguage`
   - `shouldAutomateTranslation` (boolean): Automatically translate the transcription
-  - `shouldAutomateVoiceSelection` (boolean): Automatically select voices for speakers
-  - `shouldGenerateAudioDescriptionScript` (boolean): Generate the audio description script automatically; without it an editor writes the script. Only for `audio_description` (`true` with another `workflowType` is rejected). Turns on `shouldAutomateTranscription`, `shouldAutomateTranslation` and `shouldAutomateVoiceSelection` too, so the video goes to the voice-over without an editor. Can't be combined with `targetScripts`
+  - `shouldAutomateVoiceSelection` (boolean): Deprecated, has no effect: voices are always selected automatically, the way `voiceSelectionMode` specifies
+  - `shouldGenerateAudioDescriptionScript` (boolean): Generate the audio description script automatically; without it an editor writes the script. Only for `audio_description` (`true` with another `workflowType` is rejected). Turns on `shouldAutomateTranscription` and `shouldAutomateTranslation` too, so the video goes to the voice-over without an editor. Can't be combined with `targetScripts`
   - `shouldAllowAudioDescriptionOverlap` (boolean): Let the generated narration be said over the dialogue. More of the picture is described, but some lines cover speech. Off (default), narration is said only in the pauses between lines and what doesn't fit is left out. Only with `shouldGenerateAudioDescriptionScript: true`; otherwise the request is rejected
-  - `voiceSelectionMode` (string): How voices are selected during automation. Requires `shouldAutomateVoiceSelection: true`. One of:
+  - `voiceSelectionMode` (string): How voices are selected. One of:
     - `default` — use library voices (default)
     - `cloning` — use voice cloning (ElevenLabs). All target languages must support cloning
     - `emotion_transfer` — use emotion transfer. Must be enabled for your organization, and all target languages must support it
@@ -234,8 +234,7 @@ curl -X POST \
     "targetLanguages": ["es-ES", "fr-FR"],
     "pipelineOptions": {
       "shouldAutomateTranscription": true,
-      "shouldAutomateTranslation": true,
-      "shouldAutomateVoiceSelection": false
+      "shouldAutomateTranslation": true
     },
     "remark": "Optional comment",
     "stringVariables": [
@@ -259,7 +258,6 @@ curl -X POST \
     "pipelineOptions": {
       "shouldAutomateTranscription": true,
       "shouldAutomateTranslation": true,
-      "shouldAutomateVoiceSelection": true,
       "voiceSelectionMode": "label",
       "voiceSelectionVoicesLabel": "News"
     }
@@ -299,8 +297,7 @@ curl -X POST \
     "pivotLanguage": "en-US",
     "pipelineOptions": {
       "shouldAutomateTranscription": false,
-      "shouldAutomateTranslation": true,
-      "shouldAutomateVoiceSelection": true
+      "shouldAutomateTranslation": true
     }
   }'
 ```
@@ -352,7 +349,6 @@ curl -X POST \
     },
     "referenceArchiveArtifactId": "artifact_references_zip",
     "pipelineOptions": {
-      "shouldAutomateVoiceSelection": true,
       "voiceSelectionMode": "cloning"
     }
   }'
@@ -422,8 +418,7 @@ const response = await axios.post(
     targetLanguages: ['es-ES', 'fr-FR'],
     pipelineOptions: {
       shouldAutomateTranscription: true,
-      shouldAutomateTranslation: true,
-      shouldAutomateVoiceSelection: false
+      shouldAutomateTranslation: true
     },
     remark: 'Optional comment',
     stringVariables: [
@@ -576,14 +571,13 @@ console.log(response.data);
 
 ## Audio description
 
-An `audio_description` video is voiced by a single narrator. The narrator voice is always selected automatically: there is no voice selection task to assign. Compared to the other workflows:
+An `audio_description` video is voiced by a single narrator. Compared to the other workflows:
 
 | Field | Audio description |
 |---|---|
 | `pipelineOptions.voiceSelectionMode` | `default` (a library voice) or `label`. `cloning` and `emotion_transfer` are rejected with `400`: the narrator has no recording in the source video to take a voice from |
 | `pipelineOptions.voiceSelectionVoicesLabel` | With `label`, the narrator gets a voice of the label for the target language, whatever its gender. To get one exact voice, use a label that holds only that voice. If the label has no voice for a language, the narrator of that language gets a library voice |
-| `pipelineOptions.shouldAutomateVoiceSelection` | Not required for `label` |
-| `shouldAutomateTranscription`, `shouldAutomateTranslation`, `shouldAutomateVoiceSelection` | Have no effect |
+| `shouldAutomateTranscription`, `shouldAutomateTranslation` | Have no effect |
 
 ## Voice lines
 
