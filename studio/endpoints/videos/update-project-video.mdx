@@ -4,7 +4,7 @@ api: 'PATCH /api/projects/{projectId}/videos/{videoId}'
 description: 'Update a video in a project'
 ---
 
-This endpoint allows you to update various properties of a video in a project: name, translation languages, processing type, status, and remark.
+This endpoint allows you to update various properties of a video in a project: name, translation languages, workflow, status, and remark.
 
 ## Path Parameters
 
@@ -22,10 +22,7 @@ This endpoint allows you to update various properties of a video in a project: n
   New name for the video.
 </ParamField>
 <ParamField body="dstLangs" type="string[]" optional>
-  New translation languages for the video.
-</ParamField>
-<ParamField body="processingType" type="string" optional>
-  New processing type for the video.
+  New translation languages for the video. Each language is charged once: a language added here is charged in full, also when it replaces another one, and one that is removed is not refunded.
 </ParamField>
 <ParamField body="status" type="string" optional>
   New status for the video.
@@ -74,7 +71,6 @@ curl -X PATCH \
   -d '{
     "name": "New video name",
     "dstLangs": ["en", "fr"],
-    "processingType": "standard",
     "status": "in_progress",
     "remark": "Updated video description"
   }'
@@ -88,7 +84,6 @@ const response = await axios.patch(
   {
     name: 'New video name',
     dstLangs: ['en', 'fr'],
-    processingType: 'standard',
     status: 'in_progress',
     remark: 'Updated video description'
   },
