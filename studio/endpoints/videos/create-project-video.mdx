@@ -6,6 +6,8 @@ description: 'Add a new video to an existing project'
 
 This endpoint allows you to add a new video to an existing project. The video will be uploaded to the pipeline for processing.
 
+If the project is linked to a preset, the preset applies as it does in Studio: optional fields you omit take the preset's values, fields you send are kept, and a request that changes a field the preset locks, or omits one it requires, is rejected with `400` and the list of `issues`.
+
 ## Path Parameters
 
 <ParamField path="projectId" type="string" required>

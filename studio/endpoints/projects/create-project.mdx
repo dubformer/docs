@@ -27,7 +27,7 @@ description: 'Create a new project with general project information'
 </ParamField>
 
 <ParamField body="folderId" type="string">
-  Optional ID of an existing folder in your company. The project is created inside that folder. Omit this field to create the project at the company root.
+  Optional ID of an existing folder in your company. The project is created inside that folder. Omit this field to create the project at the company root. If the folder has a default preset, the project is linked to it, as in Studio: fields you omit take the preset's values, and a request that changes a field the preset locks is rejected with `400`.
 </ParamField>
 
 <ParamField body="remark" type="string">
