@@ -12,6 +12,8 @@ description: 'Update basic information of an existing project'
 
 ## Request Body
 
+A field that the preset of the project locks (manager, glossaries, remark) cannot be changed: the request is refused with a 400 that names the field.
+
 <ParamField body="name" type="string">
   New name for the project.
 </ParamField>

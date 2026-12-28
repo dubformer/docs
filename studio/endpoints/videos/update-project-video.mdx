@@ -22,13 +22,13 @@ This endpoint allows you to update various properties of a video in a project: n
   New name for the video.
 </ParamField>
 <ParamField body="dstLangs" type="string[]" optional>
-  New translation languages for the video. Each language is charged once: a language added here is charged in full, also when it replaces another one, and one that is removed is not refunded.
+  New translation languages for the video. The language of a Voice lines video cannot be changed: create a new video for another language. Each language is charged once: a language added here is charged in full, also when it replaces another one, and one that is removed is not refunded.
 </ParamField>
 <ParamField body="status" type="string" optional>
   New status for the video.
 </ParamField>
 <ParamField body="remark" type="string" optional>
-  New remark for the video.
+  New remark for the video. Refused when the preset of the project sets the remark.
 </ParamField>
 <ParamField body="stringVariables" type="array" optional>
   Array of key-value pairs for storing video metadata. Useful for storing external system references like backlinks, identifiers, or other custom metadata. Replaces the entire array when provided.
