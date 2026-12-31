@@ -126,14 +126,6 @@ Returns a complete artifact object:
   Error message if processing failed. Will be `null` unless status is `upload_failed`.
 </ResponseField>
 
-<ResponseField name="s3Path" type="string">
-  Internal S3 path where the artifact file is stored (without bucket prefix).
-</ResponseField>
-
-<ResponseField name="s3Bucket" type="string">
-  S3 bucket name where the artifact is stored.
-</ResponseField>
-
 <ResponseField name="createdAt" type="string">
   ISO 8601 timestamp when the artifact was created.
 </ResponseField>
@@ -315,8 +307,6 @@ print(artifact)
   "size": null,
   "duration": null,
   "errorMessage": null,
-  "s3Path": "uploads/67a8f9b0c1d2e3f4g5h6i7j8/video.mp4",
-  "s3Bucket": "dubformer-artifacts",
   "createdAt": "2026-02-04T12:00:00.000Z",
   "updatedAt": "2026-02-04T12:00:00.000Z",
   "company": {

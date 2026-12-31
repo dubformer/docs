@@ -58,10 +58,6 @@ description: 'Retrieve detailed information about an artifact'
   ISO timestamp when the artifact was last updated.
 </ResponseField>
 
-<ResponseField name="s3Path" type="string">
-  Internal S3 storage path where the artifact file is stored.
-</ResponseField>
-
 <ResponseField name="company" type="object">
   Company information associated with the artifact.
   <Expandable title="properties">
@@ -117,7 +113,6 @@ console.log(response.data);
   "errorMessage": null,
   "createdAt": "2025-12-26T16:04:17.367Z",
   "updatedAt": "2026-01-12T14:42:59.985Z",
-  "s3Path": "uploads/694eb201f9fc340f3ae47280/source_video.wav",
   "company": {
     "id": "6686801a54e7c52988dbc531"
   },
